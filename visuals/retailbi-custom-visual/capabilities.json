@@ -1,0 +1,117 @@
+{
+  "dataRoles": [
+    {
+      "displayName": "Category (e.g. rfm_segment, country, year_month)",
+      "name": "category",
+      "kind": "Grouping"
+    },
+    {
+      "displayName": "Revenue (e.g. Gross Revenue)",
+      "name": "revenue",
+      "kind": "Measure"
+    },
+    {
+      "displayName": "Quantity (e.g. Units Sold)",
+      "name": "quantity",
+      "kind": "Measure"
+    },
+    {
+      "displayName": "Orders (e.g. Total Orders)",
+      "name": "transactions",
+      "kind": "Measure"
+    },
+    {
+      "displayName": "Cancelled (e.g. Cancelled Value)",
+      "name": "cancelled",
+      "kind": "Measure"
+    }
+  ],
+  "objects": {
+    "visualSettings": {
+      "properties": {
+        "title": {
+          "type": {
+            "text": true
+          }
+        },
+        "subtitle": {
+          "type": {
+            "text": true
+          }
+        },
+        "currencySymbol": {
+          "type": {
+            "text": true
+          }
+        },
+        "accentColor": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "backgroundColor": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "topRows": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "defaultPage": {
+          "type": {
+            "enumeration": [
+              { "displayName": "Overview", "value": "overview" },
+              { "displayName": "Breakdown", "value": "breakdown" },
+              { "displayName": "Pareto", "value": "pareto" },
+              { "displayName": "Insights", "value": "insights" }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "dataViewMappings": [
+    {
+      "conditions": [
+        {
+          "category": { "max": 1 },
+          "revenue": { "max": 1 },
+          "quantity": { "max": 1 },
+          "transactions": { "max": 1 },
+          "cancelled": { "max": 1 }
+        }
+      ],
+      "categorical": {
+        "categories": {
+          "for": {
+            "in": "category"
+          },
+          "dataReductionAlgorithm": {
+            "top": {
+              "count": 500
+            }
+          }
+        },
+        "values": {
+          "select": [
+            { "bind": { "to": "revenue" } },
+            { "bind": { "to": "quantity" } },
+            { "bind": { "to": "transactions" } },
+            { "bind": { "to": "cancelled" } }
+          ]
+        }
+      }
+    }
+  ],
+  "privileges": []
+}

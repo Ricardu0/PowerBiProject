@@ -1,0 +1,26 @@
+{
+  "visual": {
+    "name": "retailbiCustomVisual",
+    "displayName": "RetailBI KPI Overview",
+    "guid": "retailbiCustomVisual073BA31825BA4141ACAB0E7205436F6E",
+    "visualClassName": "Visual",
+    "version": "1.0.0.0",
+    "description": "Interactive React KPI summary and category breakdown visual for RetailBI sales data.",
+    "supportUrl": "https://github.com/Ricardu0/PowerBiProject",
+    "gitHubUrl": "https://github.com/Ricardu0/PowerBiProject"
+  },
+  "apiVersion": "5.11.1",
+  "author": {
+    "name": "Ricardo",
+    "email": "ricardo.fontes@fatec.sp.gov.br"
+  },
+  "assets": {
+    "icon": "assets/icon.png"
+  },
+  "externalJS": null,
+  "style": "style/visual.less",
+  "capabilities": "capabilities.json",
+  "dependencies": null,
+  "stringResources": [],
+  "version": "1.0.0.0"
+}

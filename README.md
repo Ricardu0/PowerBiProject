@@ -1,104 +1,97 @@
-# RetailBI (`PowerBiProject`)
+# RetailBI (`PowerBiProject`) — Online Retail II (1M+ rows)
 
-Projeto de Business Intelligence focado em **engenharia de dados**, **ETL**, **qualidade de dados**, **modelagem analítica** e visualização no **Power BI** com componentes personalizados em **React, HTML e CSS**.
-
-> **Prioridade atual:** construir e validar uma base de dados confiável antes de iniciar a construção do dashboard e dos visuais personalizados.
+Projeto de portfólio de **Engenharia de Dados & Business Intelligence** construído de ponta a ponta sobre o dataset real **[Online Retail II (UCI)](https://www.kaggle.com/datasets/mashlyn/online-retail-ii-uci)** (`1,067,371` registros de varejo online no Reino Unido, 2009–2011), com **Star Schema validado**, **segmentação RFM**, **Power BI** e **visual personalizado em React (`.pbiviz`)**.
 
 ---
 
-## 1. Arquitetura
+## Navegação por Fases (Portfólio)
 
-```text
-Kaggle (Retail Sales Dataset)
-  └── Python + Pandas (ETL, Profiling, Validação)
-        └── CSVs tratados e validados (data/processed/)
-              └── Power BI (Modelagem, DAX, Relatórios)
-                    └── React / HTML / CSS (Power BI Visuals SDK)
+| Fase | Descrição | Documentação | Código |
+| --- | --- | --- | --- |
+| **01 — Extração** | Download automatizado do Kaggle (`90.46 MB`, `1.06M` linhas) | [`docs/01_extraction.md`](docs/01_extraction.md) | [`src/extraction/extract.py`](src/extraction/extract.py) |
+| **02 — Exploração** | Data profiling completo (duplicatas, cancelamentos, guests, códigos não-produto) | [`docs/02_exploration_profiling.md`](docs/02_exploration_profiling.md) | [`src/analysis/profiling.py`](src/analysis/profiling.py) |
+| **03 — Transformação** | Limpeza auditada e construção do **Star Schema** + **RFM** | [`docs/03_cleaning_transformation.md`](docs/03_cleaning_transformation.md) | [`src/transformation/transform.py`](src/transformation/transform.py) |
+| **04 — Qualidade** | Gate com **21 regras de Data Quality** + testes `pytest` | [`docs/04_data_quality_validation.md`](docs/04_data_quality_validation.md) | [`src/validation/validate.py`](src/validation/validate.py) |
+| **05 — Modelagem & BI** | Exportação de 5 CSVs, relacionamentos `1:*`, DAX e Power BI | [`docs/05_modeling_and_powerbi.md`](docs/05_modeling_and_powerbi.md) | [`src/export/export.py`](src/export/export.py) |
+| **06 — Visual React** | Componente customizado com Power BI Visuals SDK + React 18 (`.pbiviz`) | [`powerbi/report/setup_guide.md`](powerbi/report/setup_guide.md) | [`visuals/retailbi-custom-visual/`](visuals/retailbi-custom-visual/) |
+
+---
+
+## Principais Números
+
+| Indicador | Valor |
+| --- | ---: |
+| Registros brutos (`data/raw/`) | `1,067,371` |
+| Duplicatas exatas removidas | `34,335` (`3.22%`) |
+| Vendas válidas (`fact_sales.csv`) | `1,003,343` |
+| Cancelamentos roteados (`fact_cancellations.csv`) | `17,947` |
+| Produtos únicos (`dim_product.csv`) | `4,739` |
+| Clientes únicos (`dim_customer.csv`) | `5,853` *(5,852 + `GUEST`)* |
+| Calendário contínuo (`dim_date.csv`) | `739` dias (`2009-12-01` → `2011-12-09`) |
+| Receita bruta (`Gross Revenue`) | `£19,664,329.42` |
+| Valor cancelado (`Cancelled Value`) | `£958,414.27` |
+| Receita líquida (`Net Revenue`) | `£18,705,915.15` |
+| Clientes `Champions` (Pareto RFM) | `1,279` clientes → **`£11.61M`** (`68%` da receita identificada) |
+
+---
+
+## Arquitetura do Star Schema
+
+```mermaid
+flowchart LR
+    dim_date["dim_date (739)"] -->|1 : *| fact_sales["fact_sales (1,003,343)"]
+    dim_date -->|1 : *| fact_cancellations["fact_cancellations (17,947)"]
+    dim_product["dim_product (4,739)"] -->|1 : *| fact_sales
+    dim_product -->|1 : *| fact_cancellations
+    dim_customer["dim_customer (5,853)"] -->|1 : *| fact_sales
 ```
 
-- **Fonte:** [Retail Sales Dataset — Kaggle](https://www.kaggle.com/datasets/mohammadtalib786/retail-sales-dataset) (`mohammadtalib786/retail-sales-dataset`)
-- **Custom Visuals:** React será utilizado dentro de um visual personalizado desenvolvido com o **Power BI Visuals SDK** (`visuals/retailbi-custom-visual/`).
-
 ---
 
-## 2. Estrutura do Repositório
+## Estrutura do Repositório
 
 ```text
 PowerBiProject/
+├── docs/                           # Documentação detalhada por fase (01 a 05)
 ├── data/
-│   ├── raw/                        # Dados originais do Kaggle (ignorado no Git)
-│   └── processed/                  # CSVs tratados para o Power BI (ignorado no Git)
+│   ├── raw/                        # CSV bruto do Kaggle (ignorado no Git)
+│   └── processed/                  # 5 CSVs do Star Schema (ignorado no Git)
 ├── src/
-│   ├── extraction/
-│   │   └── extract.py              # Extração via KaggleHub
-│   ├── analysis/
-│   │   └── profiling.py            # Análise exploratória e profiling
-│   ├── transformation/
-│   │   └── transform.py            # Limpeza e transformação
-│   ├── validation/
-│   │   └── validate.py             # Regras automatizadas de qualidade
-│   └── export/
-│       └── export.py               # Exportação dos CSVs finais
+│   ├── extraction/extract.py       # Fase 01 — KaggleHub
+│   ├── analysis/profiling.py       # Fase 02 — Data Profiling
+│   ├── transformation/transform.py # Fase 03 — Limpeza + Star Schema + RFM
+│   ├── validation/validate.py      # Fase 04 — 21 regras de Data Quality
+│   └── export/export.py            # Fase 05 — Exportação CSV validada
 ├── powerbi/
-│   ├── report/                     # Arquivos do relatório (.pbix / documentação)
-│   ├── measures/                   # Documentação das medidas DAX
-│   └── html/                       # Snippets HTML/CSS de apoio
+│   ├── measures/dax_measures.md    # Medidas DAX e referência numérica
+│   ├── report/setup_guide.md       # Guia de montagem e validação no Power BI
+│   └── html/
 ├── visuals/
-│   └── retailbi-custom-visual/     # Visual personalizado React (Power BI Visuals SDK)
-├── tests/                          # Testes automatizados da pipeline (pytest)
+│   └── retailbi-custom-visual/     # Visual personalizado React 18 (pbiviz)
+├── tests/test_pipeline.py          # Testes unitários e ponta a ponta (pytest)
+├── run_pipeline.py                 # Orquestrador completo (Fases 01 a 05)
 ├── requirements.txt
-├── .gitignore
 └── README.md
 ```
 
 ---
 
-## 3. Esquema Esperado e Regras de Negócio
-
-| Atributo | Tipo Esperado |
-| --- | --- |
-| `Transaction ID` | Inteiro |
-| `Date` | Data |
-| `Customer ID` | Texto |
-| `Gender` | Texto |
-| `Age` | Inteiro |
-| `Product Category` | Texto |
-| `Quantity` | Inteiro |
-| `Price per Unit` | Decimal |
-| `Total Amount` | Decimal |
-
-Regras que serão verificadas na etapa de validação:
-
-1. **Identificação da transação:** cada `Transaction ID` deve ser único.
-2. **Integridade financeira:** `Total Amount = Quantity × Price per Unit`.
-3. **Integridade temporal:** datas válidas que permitam análises mensais e anuais.
-4. **Consistência dos clientes:** avaliar se `Customer ID` se repete entre transações antes de decidir pela criação de `dim_customer`.
-
----
-
-## 4. Como Configurar o Ambiente
+## Como Reproduzir
 
 ```powershell
-# Criar ambiente virtual
+# 1. Ambiente virtual
 python -m venv .venv
-
-# Ativar no PowerShell
 .\.venv\Scripts\Activate.ps1
-
-# Instalar dependências
 pip install -r requirements.txt
+
+# 2. Rodar pipeline completa (baixa do Kaggle + profiling + ETL + QA + exportação)
+python run_pipeline.py --extract
+
+# 3. Rodar testes automatizados
+python -m pytest -v
+
+# 4. Recompilar visual React (.pbiviz)
+cd visuals/retailbi-custom-visual
+npm install
+npm run package
 ```
-
----
-
-## 5. Roteiro
-
-- [x] Configuração do repositório e estrutura de pastas
-- [ ] Extração do dataset original (`extract.py`)
-- [ ] Data Profiling (`profiling.py`)
-- [ ] Data Cleaning & Transformation (`transform.py`)
-- [ ] Avaliação da modelagem analítica (fato e dimensões)
-- [ ] Data Quality & testes (`validate.py` e `tests/`)
-- [ ] Exportação dos CSVs (`export.py`)
-- [ ] Modelagem e relatório no Power BI
-- [ ] Visual personalizado em React (`visuals/retailbi-custom-visual/`)

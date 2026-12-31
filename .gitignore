@@ -39,6 +39,7 @@ visuals/**/dist/
 visuals/**/.tmp/
 visuals/**/coverage/
 visuals/**/*.pbiviz
+visuals/**/webpack.statistics*.html
 
 # Editors & OS
 .vscode/
