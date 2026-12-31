@@ -1,0 +1,11 @@
+# RetailBI — Dependências da Pipeline de Dados
+
+# Extração (Kaggle)
+kagglehub>=0.3.0
+
+# Manipulação e análise de dados
+pandas>=2.2.0
+numpy>=2.0.0
+
+# Testes e qualidade
+pytest>=8.0.0

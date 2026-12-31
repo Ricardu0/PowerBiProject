@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Secrets & Environment
+.env
+.env.*
+kaggle.json
+*.pem
+*.key
+
+# Data (keep directory placeholders, ignore raw/sensitive datasets)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Power BI temporary / local cache files
+powerbi/**/*.tmp
+powerbi/**/*.bak
+*.pbit.cache
+
+# Node / React (Power BI Custom Visual)
+visuals/**/node_modules/
+visuals/**/dist/
+visuals/**/.tmp/
+visuals/**/coverage/
+visuals/**/*.pbiviz
+
+# Editors & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
